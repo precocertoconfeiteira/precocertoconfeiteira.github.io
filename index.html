@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preço Certo da Confeiteira: descubra o preço mínimo antes de aceitar a encomenda</title>
+<meta name="description" content="Planilha de precificação para confeiteira com ficha técnica, embalagem, tempo e margem visíveis. Descubra o preço mínimo de cada bolo antes de aceitar a encomenda.">
+<style>
+  :root{
+    --rosa:#c95d7b; --rosa-escuro:#a8435f; --creme:#fdf6f0; --menta:#dcebe2;
+    --verde:#4a7a63; --texto:#3a2e33; --suave:#7a6870; --branco:#ffffff;
+    --borda:#f0dde2; --amarelo:#fff3d6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif; color:var(--texto); background:var(--creme); line-height:1.6;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+  header{background:linear-gradient(180deg,#fbe9ee 0%, var(--creme) 100%); padding:48px 0 36px; text-align:center;}
+  .marca{display:inline-block; background:var(--branco); border:1px solid var(--borda); color:var(--rosa-escuro);
+    font-weight:700; letter-spacing:.04em; padding:6px 16px; border-radius:999px; font-size:.85rem; text-transform:uppercase;}
+  h1{font-size:2.1rem; line-height:1.25; margin:22px 0 14px; color:#33242b;}
+  h1 .destaque{color:var(--rosa-escuro);}
+  .sub{font-size:1.12rem; color:var(--suave); max-width:640px; margin:0 auto 26px;}
+  .hero-img{width:100%; max-width:760px; border-radius:20px; box-shadow:0 18px 40px rgba(168,67,95,.18); display:block; margin:0 auto;}
+  .cta{display:inline-block; background:var(--rosa); color:#fff; font-weight:800; font-size:1.15rem;
+    padding:16px 34px; border-radius:999px; text-decoration:none; box-shadow:0 10px 24px rgba(201,93,123,.35);
+    transition:background .2s, transform .2s;}
+  .cta:hover{background:var(--rosa-escuro); transform:translateY(-1px);}
+  .cta-nota{font-size:.9rem; color:var(--suave); margin-top:12px;}
+  section{padding:44px 0;}
+  h2{font-size:1.6rem; margin-bottom:16px; color:#33242b; text-align:center;}
+  .lead{text-align:center; color:var(--suave); max-width:640px; margin:0 auto 28px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .card{background:var(--branco); border:1px solid var(--borda); border-radius:16px; padding:22px;}
+  .card h3{font-size:1.05rem; margin-bottom:8px; color:var(--rosa-escuro);}
+  .card p{color:var(--suave); font-size:.97rem;}
+  .dor{background:var(--branco); border-top:1px solid var(--borda); border-bottom:1px solid var(--borda);}
+  .dor ul{max-width:640px; margin:0 auto; list-style:none;}
+  .dor li{padding:12px 0 12px 34px; position:relative; border-bottom:1px dashed var(--borda);}
+  .dor li:last-child{border-bottom:none;}
+  .dor li::before{content:"✕"; position:absolute; left:4px; color:var(--rosa); font-weight:800;}
+  .passos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; counter-reset:passo;}
+  .passo{background:var(--menta); border-radius:16px; padding:24px; text-align:center;}
+  .passo .num{width:44px; height:44px; line-height:44px; border-radius:50%; background:var(--verde); color:#fff;
+    font-weight:800; font-size:1.2rem; margin:0 auto 12px;}
+  .passo h3{margin-bottom:8px; color:#2f5543;}
+  .passo p{color:#46685a; font-size:.97rem;}
+  .exemplo{background:var(--amarelo); border:1px solid #f2dfae; border-radius:16px; padding:26px; max-width:680px; margin:0 auto;}
+  .exemplo .selo{display:inline-block; background:#e8b93e; color:#4d3a05; font-weight:800; font-size:.8rem;
+    padding:4px 12px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:14px;}
+  .exemplo table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.98rem;}
+  .exemplo td{padding:8px 6px; border-bottom:1px dashed #e6cf92;}
+  .exemplo td:last-child{text-align:right; font-weight:700;}
+  .exemplo .total td{border-bottom:none; font-size:1.08rem; color:#7a4a05;}
+  .exemplo p{color:#6b5518; font-size:.94rem;}
+  .dois{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
+  .sim,.nao{border-radius:16px; padding:24px;}
+  .sim{background:#eef6f1; border:1px solid #cfe4d6;}
+  .nao{background:#fbeeef; border:1px solid #f3d3d8;}
+  .sim h3{color:var(--verde); margin-bottom:12px;}
+  .nao h3{color:var(--rosa-escuro); margin-bottom:12px;}
+  .sim ul,.nao ul{list-style:none;}
+  .sim li,.nao li{padding:7px 0 7px 28px; position:relative; font-size:.98rem;}
+  .sim li::before{content:"✓"; position:absolute; left:2px; color:var(--verde); font-weight:800;}
+  .nao li::before{content:"✕"; position:absolute; left:2px; color:var(--rosa); font-weight:800;}
+  .preco{background:var(--branco); border:2px solid var(--rosa); border-radius:22px; padding:36px 28px;
+    text-align:center; max-width:560px; margin:0 auto; box-shadow:0 18px 40px rgba(168,67,95,.14);}
+  .preco .nome{font-weight:800; color:var(--rosa-escuro); text-transform:uppercase; letter-spacing:.05em; font-size:.9rem;}
+  .preco .valor{font-size:3rem; font-weight:900; color:#33242b; margin:10px 0 4px;}
+  .preco .valor small{font-size:1.1rem; font-weight:700; color:var(--suave);}
+  .preco ul{list-style:none; text-align:left; max-width:420px; margin:20px auto;}
+  .preco li{padding:7px 0 7px 30px; position:relative;}
+  .preco li::before{content:"✓"; position:absolute; left:4px; color:var(--verde); font-weight:800;}
+  .garantia{max-width:640px; margin:28px auto 0; text-align:center; color:var(--suave);}
+  .garantia strong{color:var(--texto);}
+  details{background:var(--branco); border:1px solid var(--borda); border-radius:14px; padding:18px 22px; margin-bottom:12px;}
+  summary{font-weight:700; cursor:pointer; color:#33242b;}
+  details p{margin-top:10px; color:var(--suave);}
+  footer{padding:36px 0 48px; text-align:center; color:var(--suave); font-size:.88rem; border-top:1px solid var(--borda);}
+  .placeholder-aviso{background:#33242b; color:#ffd9e2; text-align:center; padding:10px 16px; font-size:.9rem; font-weight:700;}
+  @media (max-width:600px){
+    h1{font-size:1.65rem;}
+    .preco .valor{font-size:2.4rem;}
+    .cta{width:100%; text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="placeholder-aviso">Página em preparação: os botões de compra serão ligados ao checkout da Kiwify antes da publicação.</div>
+
+<header>
+  <div class="wrap">
+    <span class="marca">Preço Certo da Confeiteira</span>
+    <h1>Descubra o <span class="destaque">preço mínimo</span> de cada bolo antes de aceitar a encomenda</h1>
+    <p class="sub">Uma planilha simples, feita para confeiteira, que soma ingrediente, embalagem, tempo, entrega e margem na sua frente. Você vê o custo de verdade e decide o preço com segurança, sem copiar o preço da concorrente.</p>
+    <img class="hero-img" src="capa-preco-certo-confeiteira.webp" alt="Celular e tablet mostrando a planilha de precificação ao lado de um bolo, balança e caderno de encomendas">
+    <p style="margin-top:28px;"><a class="cta" href="#comprar">Quero precificar certo</a></p>
+    <p class="cta-nota">Acesso digital imediato após a confirmação do pagamento. Garantia de 7 dias.</p>
+  </div>
+</header>
+
+<section class="dor">
+  <div class="wrap">
+    <h2>Você reconhece alguma destas situações?</h2>
+    <ul>
+      <li>Você vende, trabalha o fim de semana inteiro e, no fim do mês, não sobra quase nada.</li>
+      <li>Na hora de passar o preço, você chuta um valor ou copia o preço de outra confeiteira.</li>
+      <li>Você esquece de contar embalagem, gás, energia, entrega e a taxa do cartão.</li>
+      <li>Cliente pede desconto e você aceita sem saber se ainda está ganhando alguma coisa.</li>
+      <li>Você tem medo de cobrar mais caro e perder a encomenda, mas também tem medo de trabalhar de graça.</li>
+    </ul>
+    <p class="lead" style="margin-top:24px;">O problema quase nunca é falta de talento. É falta de conta clara antes de dizer sim.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que você recebe</h2>
+    <p class="lead">Tudo digital, para usar no celular ou no computador, no seu ritmo.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Planilha de precificação</h3>
+        <p>Você preenche ingrediente, embalagem, tempo de trabalho, entrega e taxa de cartão. A planilha soma tudo e mostra o custo total, o preço mínimo e o preço com a margem que você escolher.</p>
+      </div>
+      <div class="card">
+        <h3>20 fichas técnicas editáveis</h3>
+        <p>Fichas prontas para os produtos mais pedidos, como bolo de aniversário, bolo de pote, brigadeiro, cupcake e bolo caseiro. Você só ajusta os valores para a sua realidade.</p>
+      </div>
+      <div class="card">
+        <h3>Guia rápido em PDF</h3>
+        <p>Um guia curto e direto explicando como pensar o preço: o que entra na conta, como escolher a margem e como revisar quando o ingrediente sobe de preço.</p>
+      </div>
+      <div class="card">
+        <h3>Modelos de orçamento no WhatsApp</h3>
+        <p>Textos prontos para enviar orçamento com clareza, pedir o sinal, confirmar a encomenda e recusar com educação quando o preço não fecha para você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona, em 3 passos</h2>
+    <div class="passos">
+      <div class="passo">
+        <div class="num">1</div>
+        <h3>Preencha a ficha</h3>
+        <p>Escolha o produto e coloque quanto você gasta de ingrediente, embalagem e tempo. Leva poucos minutos por receita.</p>
+      </div>
+      <div class="passo">
+        <div class="num">2</div>
+        <h3>Veja o preço mínimo</h3>
+        <p>A planilha mostra o custo total e o menor preço que você pode cobrar sem sair no prejuízo, já com a sua margem.</p>
+      </div>
+      <div class="passo">
+        <div class="num">3</div>
+        <h3>Passe o orçamento</h3>
+        <p>Use o modelo de WhatsApp para enviar o preço com confiança, pedir o sinal e confirmar a encomenda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Veja como a conta aparece</h2>
+    <div class="exemplo">
+      <span class="selo">Exemplo ilustrativo</span>
+      <p>Imagine um bolo vendido por R$ 80, sem fazer a conta. Ao preencher a ficha, a confeiteira descobre os custos abaixo. Os valores são um exemplo para você entender a lógica. Os seus custos serão os que você preencher.</p>
+      <table>
+        <tr><td>Ingredientes</td><td>R$ 42,00</td></tr>
+        <tr><td>Embalagem e caixa</td><td>R$ 9,00</td></tr>
+        <tr><td>Gás, energia e água</td><td>R$ 6,00</td></tr>
+        <tr><td>Tempo de trabalho</td><td>R$ 25,00</td></tr>
+        <tr><td>Entrega e taxa de cartão</td><td>R$ 4,00</td></tr>
+        <tr class="total"><td>Custo total do bolo</td><td>R$ 86,00</td></tr>
+      </table>
+      <p>Neste exemplo, vender por R$ 80 significa perder R$ 6 em cada bolo, antes mesmo de pensar em margem. Com a planilha, ela enxerga isso antes de aceitar a encomenda e ajusta o preço ou a receita. O resultado de cada confeiteira depende dos custos e das decisões dela. A planilha não promete lucro. Ela mostra a conta com clareza para você decidir.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para quem é, e para quem não é</h2>
+    <div class="dois">
+      <div class="sim">
+        <h3>É para você se:</h3>
+        <ul>
+          <li>Você faz bolo, doce ou salgado por encomenda, em casa ou em ateliê.</li>
+          <li>Você cobra no chute ou copiando o preço dos outros.</li>
+          <li>Você quer saber, com número na tela, qual é o seu preço mínimo.</li>
+          <li>Você usa celular ou computador e consegue preencher uma planilha simples.</li>
+        </ul>
+      </div>
+      <div class="nao">
+        <h3>Não é para você se:</h3>
+        <ul>
+          <li>Você procura promessa de lucro garantido. Isso não existe aqui.</li>
+          <li>Você quer alguém precificando por você, sem preencher nada.</li>
+          <li>Você precisa de contabilidade completa da empresa, com imposto e nota fiscal. A planilha é de precificação de produto.</li>
+          <li>Você não vende por encomenda e não pretende vender.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="wrap">
+    <h2>Comece a precificar com a conta na frente</h2>
+    <div class="preco">
+      <div class="nome">Preço Certo da Confeiteira</div>
+      <div class="valor"><small>R$</small> 37</div>
+      <p style="color:var(--suave);">Pagamento único. Acesso digital imediato após a confirmação.</p>
+      <ul>
+        <li>Planilha de precificação completa</li>
+        <li>20 fichas técnicas editáveis</li>
+        <li>Guia rápido em PDF</li>
+        <li>Modelos de orçamento no WhatsApp</li>
+        <li>Garantia de 7 dias</li>
+      </ul>
+      <!-- PLACEHOLDER: colar aqui o link do checkout da Kiwify antes de publicar -->
+      <a class="cta" href="COLE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY">Quero o Preço Certo por R$ 37</a>
+      <p class="cta-nota">Botão em preparação. O link de pagamento será ligado antes da publicação desta página.</p>
+    </div>
+    <p class="garantia"><strong>Garantia de 7 dias.</strong> Você tem 7 dias corridos, a partir da compra, para conhecer o material. Se entender que não é para você, basta pedir o reembolso pelo canal de suporte informado no e-mail de compra, dentro do prazo, e devolvemos o valor pago.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>Preciso saber mexer em planilha?</summary>
+      <p>Não precisa ser especialista. Você preenche os campos indicados com os seus valores e a planilha faz as contas. O guia em PDF mostra o passo a passo com exemplos.</p>
+    </details>
+    <details>
+      <summary>Funciona no celular?</summary>
+      <p>Sim. A planilha pode ser aberta no celular e no computador, nos aplicativos de planilha mais comuns. Para preencher com calma, muita gente prefere a tela maior, mas o celular resolve.</p>
+    </details>
+    <details>
+      <summary>Serve para quem faz salgado, marmita ou outro produto?</summary>
+      <p>As fichas foram pensadas para confeitaria, mas a lógica é a mesma para qualquer produto feito por encomenda: ingrediente, embalagem, tempo, entrega e margem. Você pode adaptar os itens.</p>
+    </details>
+    <details>
+      <summary>Isso garante que eu vou lucrar mais?</summary>
+      <p>Não. Nenhuma planilha garante lucro. O que ela faz é mostrar o seu custo real e o seu preço mínimo, para você parar de cobrar no escuro e decidir com informação. O resultado depende dos seus custos, do seu preço e das suas vendas.</p>
+    </details>
+    <details>
+      <summary>Como recebo o material?</summary>
+      <p>O acesso é digital e enviado após a confirmação do pagamento, para o e-mail usado na compra. Guarde esse e-mail, é por ele que você acessa e fala com o suporte.</p>
+    </details>
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Você tem 7 dias corridos de garantia. Dentro do prazo, peça o reembolso pelo canal de suporte informado no e-mail de compra e devolvemos o valor pago.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center;">
+    <h2>Antes da próxima encomenda, faça a conta</h2>
+    <p class="lead">Você já sabe fazer o bolo. Agora saiba quanto ele custa de verdade.</p>
+    <!-- PLACEHOLDER: colar aqui o link do checkout da Kiwify antes de publicar -->
+    <a class="cta" href="COLE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY">Quero precificar certo por R$ 37</a>
+    <p class="cta-nota">Pagamento único de R$ 37. Garantia de 7 dias.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Preço Certo da Confeiteira. Produto digital de precificação para confeitaria.</p>
+    <p>Este material é uma ferramenta de organização e cálculo. Ele não promete lucro, renda ou resultado financeiro. Os exemplos mostrados nesta página são ilustrativos.</p>
+    <p>Suporte: canal informado no e-mail de compra.</p>
+  </div>
+</footer>
+
+</body>
+</html>
