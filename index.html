@@ -77,7 +77,14 @@
   details p{margin-top:10px; color:var(--suave);}
   footer{padding:36px 0 48px; text-align:center; color:var(--suave); font-size:.88rem; border-top:1px solid var(--borda);}
   .placeholder-aviso{background:#33242b; color:#ffd9e2; text-align:center; padding:10px 16px; font-size:.9rem; font-weight:700;}
+
+  .img-intencional{max-width:560px;margin:28px auto;text-align:center;}
+  .img-intencional img{width:100%;border-radius:18px;box-shadow:0 14px 34px rgba(168,67,95,.16);display:block;}
+  .img-intencional figcaption{font-size:.92rem;color:var(--suave);margin-top:10px;}
+  .img-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:28px auto;}
+  .img-trio img{width:100%;border-radius:14px;box-shadow:0 10px 24px rgba(168,67,95,.14);display:block;}
   @media (max-width:600px){
+    .img-trio{grid-template-columns:1fr; max-width:560px;}
     h1{font-size:1.65rem;}
     .preco .valor{font-size:2.4rem;}
     .cta{width:100%; text-align:center;}
@@ -116,6 +123,8 @@ fbq('track','PageView');
       <li>Cliente pede desconto e você aceita sem saber se ainda está ganhando alguma coisa.</li>
       <li>Você tem medo de cobrar mais caro e perder a encomenda, mas também tem medo de trabalhar de graça.</li>
     </ul>
+
+    <figure class="img-intencional"><img src="img/dor-celular.jpg" alt="Mão segurando celular com a conta ao lado de bolo e calculadora" loading="lazy"><figcaption>Conferir a conta no celular antes de responder o preço.</figcaption></figure>
     <p class="lead" style="margin-top:24px;">O problema quase nunca é falta de talento. É falta de conta clara antes de dizer sim.</p>
   </div>
 </section>
@@ -124,6 +133,8 @@ fbq('track','PageView');
   <div class="wrap">
     <h2>O que você recebe</h2>
     <p class="lead">Tudo digital, para usar no celular ou no computador, no seu ritmo.</p>
+    <figure class="img-intencional"><img src="img/planilha-preencher.jpg" alt="Tela da planilha com valores de ingrediente, embalagem e tempo preenchidos" loading="lazy"><figcaption>Você preenche os seus valores. A planilha faz a conta.</figcaption></figure>
+
     <div class="cards">
       <div class="card">
         <h3>Planilha de precificação</h3>
@@ -165,6 +176,8 @@ fbq('track','PageView');
         <p>Use o modelo de WhatsApp para enviar o preço com confiança, pedir o sinal e confirmar a encomenda.</p>
       </div>
     </div>
+    <figure class="img-intencional"><img src="img/preco-minimo.jpg" alt="Tela mostrando custo total, preço mínimo e preço sugerido com margem de 40 por cento" loading="lazy"><figcaption>O preço mínimo e o preço sugerido aparecem na tela, antes de você aceitar a encomenda.</figcaption></figure>
+
   </div>
 </section>
 
@@ -184,6 +197,8 @@ fbq('track','PageView');
       </table>
       <p>Neste exemplo, vender por R$ 80 significa perder R$ 6 em cada bolo, antes mesmo de pensar em margem. Com a planilha, ela enxerga isso antes de aceitar a encomenda e ajusta o preço ou a receita. O resultado de cada confeiteira depende dos custos e das decisões dela. A planilha não promete lucro. Ela mostra a conta com clareza para você decidir.</p>
     </div>
+    <figure class="img-intencional"><img src="img/exemplo-prejuizo.jpg" alt="Exemplo ilustrativo de bolo vendido por R$ 80 que custava R$ 86" loading="lazy"><figcaption>Exemplo ilustrativo: vendido por R$ 80, custava R$ 86.</figcaption></figure>
+
   </div>
 </section>
 
@@ -234,6 +249,8 @@ fbq('track','PageView');
       <a class="cta" href="https://pay.kiwify.com.br/HhSUDur">Quero o Preço Certo por R$ 37</a>
       <p class="cta-nota">Pagamento único pela Kiwify. Acesso imediato após a confirmação.</p>
     </div>
+
+    <div class="img-trio"><img src="img/bonus1.jpg" alt="Bônus tabela de conversão e medidas" loading="lazy"><img src="img/bonus2.jpg" alt="Bônus checklist antes de aceitar a encomenda" loading="lazy"><img src="img/bonus3.jpg" alt="Bônus guia rápido de preço por fatia" loading="lazy"></div>
     <p class="garantia"><strong>Garantia de 7 dias.</strong> Você tem 7 dias corridos, a partir da compra, para conhecer o material. Se entender que não é para você, basta pedir o reembolso pelo canal de suporte informado no e-mail de compra, dentro do prazo, e devolvemos o valor pago.</p>
   </div>
 </section>
@@ -272,6 +289,7 @@ fbq('track','PageView');
   <div class="wrap" style="text-align:center;">
     <h2>Antes da próxima encomenda, faça a conta</h2>
     <p class="lead">Você já sabe fazer o bolo. Agora saiba quanto ele custa de verdade.</p>
+
     <!-- PLACEHOLDER: colar aqui o link do checkout da Kiwify antes de publicar -->
     <a class="cta" href="https://pay.kiwify.com.br/HhSUDur">Quero precificar certo por R$ 37</a>
     <p class="cta-nota">Pagamento único de R$ 37. Garantia de 7 dias.</p>
