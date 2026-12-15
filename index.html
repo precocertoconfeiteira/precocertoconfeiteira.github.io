@@ -20,7 +20,7 @@
   h1{font-size:2.1rem; line-height:1.25; margin:22px 0 14px; color:#33242b;}
   h1 .destaque{color:var(--rosa-escuro);}
   .sub{font-size:1.12rem; color:var(--suave); max-width:640px; margin:0 auto 26px;}
-  .hero-img{width:100%; max-width:760px; border-radius:20px; box-shadow:0 18px 40px rgba(168,67,95,.18); display:block; margin:0 auto;}
+  .hero-img{width:100%; max-width:760px; aspect-ratio:3/2; height:auto; border-radius:20px; box-shadow:0 18px 40px rgba(168,67,95,.18); display:block; margin:0 auto;}
   .cta{display:inline-block; background:var(--rosa); color:#fff; font-weight:800; font-size:1.15rem;
     padding:16px 34px; border-radius:999px; text-decoration:none; box-shadow:0 10px 24px rgba(201,93,123,.35);
     transition:background .2s, transform .2s;}
@@ -102,11 +102,13 @@
   .img-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:28px auto;}
   .img-trio img{width:100%;border-radius:14px;box-shadow:0 10px 24px rgba(168,67,95,.14);display:block;}
   .cta-flutuante{position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:50;
-    transform:translate(-50%, 90px); opacity:0; pointer-events:none;
+    transform:translate(-50%, 140px); opacity:0; visibility:hidden; pointer-events:none;
     background:var(--rosa); color:#fff; font-weight:800; font-size:1.02rem; text-align:center;
     padding:15px 26px; border-radius:999px; text-decoration:none; white-space:nowrap;
-    box-shadow:0 14px 32px rgba(168,67,95,.38); transition:transform .35s ease, opacity .35s ease, background .2s;}
-  .cta-flutuante.visivel{transform:translate(-50%, 0); opacity:1; pointer-events:auto;}
+    box-shadow:0 14px 32px rgba(168,67,95,.38);
+    transition:transform .35s ease, opacity .35s ease, background .2s, visibility 0s linear .35s;}
+  .cta-flutuante.visivel{transform:translate(-50%, 0); opacity:1; visibility:visible; pointer-events:auto;
+    transition:transform .35s ease, opacity .35s ease, background .2s, visibility 0s;}
   .cta-flutuante:hover{background:var(--rosa-escuro);}
   body.com-cta-flutuante{padding-bottom:86px;}
   @media (max-width:600px){
@@ -134,7 +136,7 @@ fbq('track','PageView');
     <span class="marca">Preço Certo da Confeiteira</span>
     <h1>Descubra o <span class="destaque">preço mínimo</span> de cada bolo antes de aceitar a encomenda</h1>
     <p class="sub">Uma planilha simples, feita para confeiteira, que soma ingrediente, embalagem, tempo, entrega e margem na sua frente. Você vê o custo de verdade e decide o preço com segurança, sem copiar o preço da concorrente.</p>
-    <img class="hero-img" src="capa-preco-certo-confeiteira.webp" alt="Celular e tablet mostrando a planilha de precificação ao lado de um bolo, balança e caderno de encomendas">
+    <img class="hero-img" src="capa-preco-certo-confeiteira.webp" width="1920" height="1280" alt="Celular e tablet mostrando a planilha de precificação ao lado de um bolo, balança e caderno de encomendas">
     <p class="cta-nota">Acesso digital imediato após a confirmação do pagamento. Garantia de 7 dias.</p>
   </div>
 </header>
@@ -347,16 +349,46 @@ fbq('track','PageView');
   var botao = document.getElementById('ctaFlutuante');
   var segundaDobra = document.querySelector('section.dor');
   if(!botao || !segundaDobra) return;
-  function atualizar(){
-    var mostrar = segundaDobra.getBoundingClientRect().top <= window.innerHeight * 0.55;
+
+  var rolouDeVerdade = false;
+  var posicaoInicial = window.scrollY || window.pageYOffset || 0;
+  var agendado = false;
+
+  function aplicar(mostrar){
     botao.classList.toggle('visivel', mostrar);
     botao.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
     botao.tabIndex = mostrar ? 0 : -1;
     document.body.classList.toggle('com-cta-flutuante', mostrar);
   }
-  window.addEventListener('scroll', atualizar, {passive:true});
-  window.addEventListener('resize', atualizar);
-  atualizar();
+
+  function atualizar(){
+    agendado = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if(Math.abs(y - posicaoInicial) > 24) rolouDeVerdade = true;
+    if(!rolouDeVerdade){ aplicar(false); return; }
+    var topoSegundaDobra = segundaDobra.getBoundingClientRect().top + y;
+    var limite = topoSegundaDobra - window.innerHeight * 0.55;
+    aplicar(y >= limite);
+  }
+
+  function agendar(){
+    if(agendado) return;
+    agendado = true;
+    window.requestAnimationFrame(atualizar);
+  }
+
+  aplicar(false);
+  window.addEventListener('scroll', agendar, {passive:true});
+  window.addEventListener('resize', agendar);
+  window.addEventListener('orientationchange', agendar);
+  window.addEventListener('load', function(){
+    posicaoInicial = window.scrollY || window.pageYOffset || 0;
+    if(posicaoInicial > 24) rolouDeVerdade = true;
+    agendar();
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(agendar);
+  var hero = document.querySelector('.hero-img');
+  if(hero && !hero.complete) hero.addEventListener('load', agendar);
 })();
 </script>
 
