@@ -101,11 +101,20 @@
   .img-intencional figcaption{font-size:.92rem;color:var(--suave);margin-top:10px;}
   .img-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:28px auto;}
   .img-trio img{width:100%;border-radius:14px;box-shadow:0 10px 24px rgba(168,67,95,.14);display:block;}
+  .cta-flutuante{position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:50;
+    transform:translate(-50%, 90px); opacity:0; pointer-events:none;
+    background:var(--rosa); color:#fff; font-weight:800; font-size:1.02rem; text-align:center;
+    padding:15px 26px; border-radius:999px; text-decoration:none; white-space:nowrap;
+    box-shadow:0 14px 32px rgba(168,67,95,.38); transition:transform .35s ease, opacity .35s ease, background .2s;}
+  .cta-flutuante.visivel{transform:translate(-50%, 0); opacity:1; pointer-events:auto;}
+  .cta-flutuante:hover{background:var(--rosa-escuro);}
+  body.com-cta-flutuante{padding-bottom:86px;}
   @media (max-width:600px){
     .img-trio{grid-template-columns:1fr; max-width:560px;}
     h1{font-size:1.65rem;}
     .preco .valor{font-size:2.4rem;}
     .cta{width:100%; text-align:center;}
+    .cta-flutuante{width:calc(100% - 28px); max-width:440px; font-size:1rem; padding:15px 18px;}
   }
 </style>
 <!-- Meta Pixel -->
@@ -332,6 +341,25 @@ fbq('track','PageView');
     <p>Suporte: canal informado no e-mail de compra.</p>
   </div>
 </footer>
+
+<a class="cta-flutuante" id="ctaFlutuante" href="https://pay.kiwify.com.br/HhSUDur" aria-hidden="true" tabindex="-1">Quero o Preço Certo por R$ 37</a>
+<script>
+(function(){
+  var botao = document.getElementById('ctaFlutuante');
+  var segundaDobra = document.querySelector('section.dor');
+  if(!botao || !segundaDobra) return;
+  function atualizar(){
+    var mostrar = segundaDobra.getBoundingClientRect().top <= window.innerHeight * 0.55;
+    botao.classList.toggle('visivel', mostrar);
+    botao.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+    botao.tabIndex = mostrar ? 0 : -1;
+    document.body.classList.toggle('com-cta-flutuante', mostrar);
+  }
+  window.addEventListener('scroll', atualizar, {passive:true});
+  window.addEventListener('resize', atualizar);
+  atualizar();
+})();
+</script>
 
 </body>
 </html>
